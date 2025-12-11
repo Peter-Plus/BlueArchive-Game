@@ -1,0 +1,149 @@
+// 用于说明 PolygonZombies（敌人资产包）包含的内容、结构与使用方式。
+// 不包含任何逻辑代码，仅用于文档说明。
+
+//------------------------------------------------------
+//【一】敌人角色（Prefabs）
+//------------------------------------------------------
+// 位置：Assets/PolygonZombies/Prefabs/
+//
+// 包含大量静态僵尸角色 Prefab，每个 Prefab 都是独立的敌人外观。
+// 每个敌人都有 Humanoid 骨骼结构（Root → Hips → Spine → Arm → Hand），
+// 可绑定近战武器，也可作为空手敌人使用。
+// 部分示例：
+//
+// Zombie_Bellboy_Male_01
+// Zombie_Biker_Male_01
+// Zombie_BioHazardSuit_Male_01
+// Zombie_Bride_Female_01
+// Zombie_Businessman_Male_01
+// Zombie_Cheerleader_Female_01
+// Zombie_Clown_Male_01
+// Zombie_Coat_Female_01
+// Zombie_Daughter_Female_01
+// Zombie_Diver_Male_01
+// Zombie_FastfoodWorker_Male_01
+// Zombie_Father_Male_01
+// Zombie_Firefighter_Male_01
+// Zombie_Footballer_Male_01
+// Zombie_GamerGirl_Female_01
+// Zombie_Gangster_Male_01
+// Zombie_Grandma_Female_01
+// Zombie_Grandpa_Male_01
+// Zombie_Hipster_Male_01
+// Zombie_Hobo_Male_01
+// Zombie_Hoodie_Male_01
+// Zombie_HotDogSuit_Male_01
+// Zombie_Jacket_Male_01
+// Zombie_Jock_Male_01
+// Zombie_Military_Male_01
+// Zombie_Mother_Female_01
+// Zombie_Paramedic_Female_01
+// Zombie_Patient_Female_01
+// Zombie_Police_Male_01
+// Zombie_Prisoner_Male_01
+// Zombie_Punk_Male_01
+// Zombie_RiotCop_Male_01
+// Zombie_Roadworker_Male_01
+// Zombie_SchoolBoy_Male_01
+// Zombie_ShopKeeper_Female_01
+// Zombie_ShopKeeper_Male_01
+// Zombie_Son_Male_01
+// Zombie_SummerGirl_Female_01
+// Zombie_Tourist_Male_01
+// Zombie_Underwear_Male_01
+//
+//（以上仅为示例，实际数量更多。）
+
+
+//------------------------------------------------------
+//【二】近战武器模型（静态 Mesh）
+//------------------------------------------------------
+// 位置：Assets/PolygonZombies/Prefabs/
+//
+// 这些都是“武器模型”，没有动画，需要手动绑定到敌人骨骼 Hand_R。
+// 可用于有武器敌人的外观呈现。
+//
+// SM_Chr_Attach_Axe_01         // 斧头
+// SM_Chr_Attach_Bar_01         // 铁棍（细）
+// SM_Chr_Attach_Bar_02         // 铁棍（粗）
+// SM_Chr_Attach_Cleaver_01     // 菜刀
+// SM_Chr_Attach_Knife_01       // 匕首
+// SM_Chr_Attach_Scissors_01    // 剪刀
+
+
+//------------------------------------------------------
+//【三】敌人动画来源（来自玩家资产包）
+//------------------------------------------------------
+// 敌人资产本身不包含动画动作（无 *.anim，无 AnimatorController）。
+// 动画必须从玩家资产包中引用，主要使用两类 Animator：
+//
+// 1. 无武器敌人（Bare Hand Enemies）
+//    使用：NoWeaponAnimator
+//    提供：Idle、Run、Hit、Die 等基础动作。
+//
+// 2. 有武器敌人（Knife / Axe / Bar）
+//    使用：KnifeAnimator
+//    提供：Idle、Run、Stab（近战攻击）、Hit、Die 等动作。
+//    仅使用其中少数动作，不使用翻滚、冲刺等多余动作。
+
+
+//------------------------------------------------------
+//【四】敌人武器绑定位置
+//------------------------------------------------------
+// 所有敌人模型均为 Humanoid 骨骼，可直接绑定武器：
+//
+// 正确绑定点：Hand_R
+//
+// 路径结构示例：
+// Root → Hips → Spine_01 → Spine_02 → Spine_03 → Clavicle_R → Shoulder_R → Elbow_R → Hand_R
+//
+// 将武器 Prefab 拖入 Hand_R 下，并调整局部位置与旋转即可。
+
+
+//------------------------------------------------------
+//【五】敌人分类（项目推荐）
+//------------------------------------------------------
+// 1. 无武器敌人：使用 NoWeaponAnimator（普通僵尸）
+// 2. 有武器敌人：手持 Knife / Axe / Bar 等武器，使用 KnifeAnimator
+//
+// 无武器敌人：攻击可使用拳击动画或定制触发器。
+// 有武器敌人：使用 KnifeAnimator 的 Stab 动作作为攻击。
+
+
+//------------------------------------------------------
+//【六】敌人死亡碎片（Gibs）
+//------------------------------------------------------
+// 资产中包含部分可选的肢体破碎模型，用于血腥击杀特效：
+//
+// SM_Gib_Head_Female_01
+// SM_Gib_Head_Male_01
+// SM_Gib_LowerArm_01
+// SM_Gib_LowerLeg_01
+// SM_Gib_UpperArm_01
+// SM_Gib_UpperLeg_01
+//
+// 可用于击杀时生成额外视觉效果（项目可选使用）。
+
+
+//------------------------------------------------------
+//【七】Demo 场景（可忽略）
+//------------------------------------------------------
+// Zombie_Demo
+// 用于展示僵尸造型及材质，不包含行为逻辑。
+
+
+//------------------------------------------------------
+//【八】着色器与贴图
+//------------------------------------------------------
+// Shaders/POLYGON_Zombies.shader  // 敌人专用卡通渲染
+// Textures/PolygonZombie_Blood.tga // 血迹贴图（可用于场景贴花）
+
+//------------------------------------------------------
+//【九】总结（让 AI 快速理解）
+//------------------------------------------------------
+// 1. 敌人资产是静态僵尸模型（无动画）
+// 2. 动画全部依赖玩家资产包（NoWeaponAnimator / KnifeAnimator）
+// 3. 敌人武器是静态 Mesh，需要手动挂在 Hand_R
+// 4. 敌人分为有武器与无武器两类
+// 5. Gibs 可用于死亡特效
+// 6. Demo 场景不参与游戏逻辑

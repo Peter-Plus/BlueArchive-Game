@@ -1,0 +1,240 @@
+
+===========================================
+           玩家资产说明（Polyart）
+     Battle Royale Hero Polyart Pack
+===========================================
+
+此文件用于描述该资产包中的所有玩家相关资源结构，
+以便 AI（如 Claude）能够明确理解资源位置与用途，
+从而正确编写角色控制、动画控制、武器切换等逻辑。
+
+本说明仅为文档注释，不包含可执行代码。
+-------------------------------------------
+
+
+
+-----------------------------------------
+  1. 角色（Player Characters）
+-------------------------------------------
+
+路径：
+Assets/BattleRoyaleHeroesPA/Prefabs/Characters/
+
+主要预制体：
+- HeroDefault.prefab  （核心角色模板）
+
+HeroDefault 结构说明（重点）：
+
+HeroDefault
+ ├── Body01
+ ├── Body02
+ ├── ...
+ ├── Body20            // 共 20 套身体皮肤（不同服装/体型）
+ ├── Head01
+ ├── Head02
+ ├── ...
+ ├── Head20            // 共 20 套头部皮肤（不同脸/头饰）
+ ├── root              // 骨骼动画根节点
+ │     └── Armature（骨骼树）
+ │          ├── hand_r    // 右手挂点（武器主模型）
+ │          │     ├── AssaultRifleDefault
+ │          │     ├── ShotGunDefault
+ │          │     ├── CrossBowDefault
+ │          │     ├── KnifeDefault
+ │          │     ├── SMGDefault
+ │          │     ├── BazookaDefault
+ │          │     ├── MiniGunDefault
+ │          │     ├── SniperRifleDefault
+ │          │     ├── RailGunDefault
+ │          │     ├── ElectricGunDefault
+ │          │     ├── FlameThrowerDefault
+ │          │     ├── ChemicalGunDefault
+ │          │     ├── GravityGunDefault
+ │          │     └── ...（共二十余种武器模型）
+ │          │
+ │          └── hand_l    // 左手辅助挂点（部分武器需要双手模型）
+ │                ├── SMGDefault_Left
+ │                ├── HMGDefault_Left
+ │                ├── ElectricGunDefault_Left
+ │                ├── ChemicalGunDefault_Left
+ │                └── 基于右手武器的辅助姿态模型
+ │
+ └── Animator（Unity Animator组件）
+        // 注意：AnimatorController 需要运行时切换（详见第 3 部分）
+
+
+角色使用方式说明：
+- 每一个 HeroDefault 预制体包含 20 套 Body 和 20 套 Head。
+- 一个角色 = 启用其中 1 个 Body + 1 个 Head。
+- 所有武器模型已预放置在 hand_r / hand_l 下，只需 SetActive 控制。
+
+
+-------------------------------------------
+  2. 武器（Weapons）
+-------------------------------------------
+
+路径：
+Assets/BattleRoyaleHeroesPA/Prefabs/Characters/HeroDefault/（挂在手上）
+Assets/BattleRoyaleHeroesPA/Models/Weapons/（原始模型）
+Assets/BattleRoyaleHeroesPA/Prefabs/Weapons/（部分武器源Prefab）
+
+武器类型示例（完整）：
+- Pistol
+- Assault Rifle
+- Shotgun
+- SMG
+- Sniper Rifle
+- Hunting Rifle
+- CrossBow
+- Knife（近战）
+- Bazooka（火箭筒）
+- MiniGun
+- FlameThrower
+- ChemicalGun
+- RailGun
+- GravityGun
+- ElectricGun
+- SawGun
+- SmokeGrenade / Grenade（非主要武器）
+- 等共 20+ 种
+
+重要说明：
+- 每种武器在 hand_r 下有对应的模型。
+- 部分双手武器需要 hand_l 辅助模型搭配。
+- 切换武器 = SetActive(true/false) 管理模型显示。
+
+
+-------------------------------------------
+  3. 动画控制器（Animator Controllers）
+-------------------------------------------
+
+路径：
+Assets/BattleRoyaleHeroesPA/Animator/WeaponAnimator/
+
+每种武器都有独立的 AnimatorController，例如：
+- AssaultRifleAnimator.controller
+- ShotGunAnimator.controller
+- PistolAnimator.controller
+- KnifeAnimator.controller
+- CrossBowAnimator.controller
+- BazookaAnimator.controller
+- SMGGunAnimator.controller
+- MiniGunAnimator.controller
+- SniperRifleAnimator.controller
+- RailGunAnimator.controller
+- FlameThrowerAnimator.controller
+- ChemicalGunAnimator.controller
+- ElectricGunAnimator.controller
+- GravityGunAnimator.controller
+- NoWeaponAnimator.controller
+- 等几十个 Controller
+
+说明：
+- 每种 Controller 都已由官方制作好所有状态机（Idle/Run/Shoot/Reload/Jump/...）。
+- 使用时无需编辑 Animator 图，无需手动连线。
+- 在游戏逻辑中按武器类型切换 runtimeAnimatorController 即可。
+
+示例（伪代码形式）：
+anim.runtimeAnimatorController = pistolAnimatorController;
+
+
+-------------------------------------------
+  4. 动画动作（Animation Clips）
+-------------------------------------------
+
+路径：
+Assets/BattleRoyaleHeroesPA/Animation/<按武器分类>/
+
+例如：
+Animation/AssaultRifle/
+Animation/ShotGun/
+Animation/Pistol/
+Animation/CrossBow/
+Animation/Knife/
+Animation/Bazooka/
+
+每个文件夹内包含：
+- Idle_XX.anim
+- Run_XX.anim
+- Shoot_XX.anim
+- Reload_XX.anim
+- Jump_XX.anim
+- AimOffsetUp/Down/Left/Right_XX.anim
+- Roll_XX.anim
+- Hurt_XX.anim
+- Die_XX.anim
+多个动作 Clip 均为绿色图标，是可用动画资源。
+
+说明：
+- Clip 属于素材，AnimatorController 会自动引用。
+- 开发者无需手动将 Clip 拖入 Animator。
+
+
+-------------------------------------------
+  5. 子弹（Projectile）
+-------------------------------------------
+
+路径：
+Assets/BattleRoyaleHeroesPA/Prefabs/Projectiles/
+
+可用实体子弹类型（仅 3 种）：
+1. Arrow（弩箭）
+2. BazookaMissile（火箭）
+3. Saw（飞盘）
+
+说明：
+- 绝大部分枪械（步枪/冲锋枪/霰弹/手枪）不使用实体子弹，需用 Raycast 实现命中。
+- 资产不包含武器攻击特效（枪口火光、命中特效、轨迹需自行制作）。
+
+
+-------------------------------------------
+  6. 不使用的资源（_hint 文件夹）
+-------------------------------------------
+
+_hint 文件夹包含：
+- 动画制作参考模型（Tpose/示例模型）
+- 非游戏用途 Debug 预览资源
+
+说明：
+这些资源在正式游戏中不加载、不使用，可忽略。
+
+
+-------------------------------------------
+  7. 总体使用流程（Claude 编写逻辑需遵循）
+-------------------------------------------
+
+(1) 创建角色实例：
+- 从 HeroDefault 中选择一个 Body + Head，其他隐藏。
+
+(2) 切换武器：
+- 在 hand_r 和 hand_l 下通过 SetActive 控制武器显示。
+- 切换对应的 AnimatorController。
+
+(3) 播放动作：
+- 用代码控制 Animator 参数：SetBool、SetTrigger 等。
+- 不修改 AnimatorController 内部状态机结构。
+
+(4) 攻击系统注意：
+- 普通枪械 → Raycast
+- 弩/火箭/锯片 → 使用 prefab 作为实体弹体
+
+(5) 无需创建或编辑 Animator 状态机，不需要手动连线。
+
+
+-------------------------------------------
+  8. Claude 应重点理解的核心点（非常重要）
+-------------------------------------------
+
+1. 角色共有 **20 套 Body + 20 套 Head**，由 SetActive 控制启用。
+2. 所有武器模型已 **固定挂在 hand_r / hand_l**，无需实例化。
+3. 切换武器 = SetActive + 切换 AnimatorController。
+4. 动画 Clip 在 Animation 文件夹；AnimatorController 在 Animator 文件夹。
+5. 大部分武器攻击无实体子弹，需自行实现 Raycast + 特效。
+6. AnimatorController 已预建完整状态机，开发者无需编辑。
+7. 逻辑层（玩家输入 / 状态机）由开发者自行实现。
+8. 不使用 _hint 文件夹中的模型与动画。
+
+
+-------------------------------------------
+  文档到此结束。
+-------------------------------------------

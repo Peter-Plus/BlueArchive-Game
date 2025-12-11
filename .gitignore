@@ -1,0 +1,18 @@
+# IDE
+.vs/
+*.csproj
+*.sln
+*.psd
+
+
+# Unity
+Library/
+Temp/
+Obj/
+Logs/
+UserSettings/
+MemoryCaptures/
+
+# Builds
+Build/
+Builds/

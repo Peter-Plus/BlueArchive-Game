@@ -1,0 +1,14 @@
+// Crystal_Caves      水晶洞穴
+// Torture_Room       酷刑室
+// Entrance           地牢入口
+// Goblin_Cave        哥布林洞穴
+// Laboratory         实验室
+// Cellar             地窖
+// Furnace            熔炉房
+// Barracks           兵营
+// Long_Hall          长走廊
+// Cells              监牢区
+// Sewer              下水道
+// Center_Hall        中央大厅
+// Outside            外部区域
+// FogPlanes          场景雾平面
