@@ -1,4 +1,4 @@
- ** Deep Blue Archive v1.0-alpha **
+**Deep Blue Archive v1.0-alpha**
 
 A Unity-based third-person tactical shooter featuring hero units, modular systems, and scalable gameplay architecture.
 
